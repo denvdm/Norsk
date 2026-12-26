@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#d93a2b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#16213a,#eef2fb);--dim:light-dark(#5a6478,#a9b5d0);--soft:light-dark(#f3f0ea,#1b2747);--line:light-dark(#ddd7cc,#33426b);--key:light-dark(#ffffff,#22305a);--red:#d93a2b;--red2:#a52619;--sign:#00703c;--sign2:#004d29;--sun:#ffc636;--ok:light-dark(#dff3e4,#12402b);--okt:light-dark(#0c5a30,#9ee6b9);--no:light-dark(#fde6e2,#4d1f1b);--not:light-dark(#8f2115,#ffb9ae)}
+@font-face{font-family:Overpass;font-weight:500;src:url(f/500.woff2);font-display:swap}@font-face{font-family:Overpass;font-weight:700;src:url(f/700.woff2);font-display:swap}@font-face{font-family:Overpass;font-weight:900;src:url(f/900.woff2);font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#16213a,#eef2fb);--dim:light-dark(#5a6478,#a9b5d0);--soft:light-dark(#f3f0ea,#1b2747);--line:light-dark(#ddd7cc,#33426b);--key:light-dark(#ffffff,#22305a);--red:#d93a2b;--red2:#a52619;--sign:#00703c;--sign2:#004d29;--sun:#ffc636;--ok:light-dark(#dff3e4,#12402b);--okt:light-dark(#0c5a30,#9ee6b9);--no:light-dark(#fde6e2,#4d1f1b);--not:light-dark(#8f2115,#ffb9ae);--brown:#6d3f1f;--sea:light-dark(#cfe4ef,#0b1730);--land:light-dark(#ffffff,#34507f);--nb:light-dark(#e6eef2,#172747)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -55,18 +55,30 @@ h2{font-size:21px;font-weight:900;margin:30px 0 4px}
 .stops button,.stops div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:start;background:none;border:0;padding:13px 0;align-items:baseline}
 .stops b{font-weight:700}.stops small{font-size:14px;color:var(--dim)}.stops p{grid-column:1/-1;color:var(--dim);font-size:15px}
 .stops div{color:var(--dim)}
+details{border-top:1px solid var(--line);margin-top:0}details:first-of-type{margin-top:26px}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 0 13px;cursor:pointer;list-style:none;font-weight:900;font-size:20px}summary::-webkit-details-marker{display:none}
+summary span{font-weight:500;font-size:15px;color:var(--dim)}summary span::after{content:' ▾'}details[open] summary span::after{content:' ▴'}
+.map{display:block;width:100%;border-radius:16px;background:var(--sea);margin-bottom:16px}.map text{font:700 12px Overpass,sans-serif;fill:var(--ink)}
+.brown{background:var(--brown);color:#fff;border-radius:12px;box-shadow:inset 0 0 0 3px var(--brown),inset 0 0 0 5px #fff;padding:17px 19px 14px;margin:0 0 16px;font-weight:700;line-height:1.4}
+.brown a{display:inline-block;color:#fff;font-weight:500;font-size:14px;padding:10px 0 2px}
+.ping{transform-box:fill-box;transform-origin:center;animation:pg 1.6s ease-out infinite}@keyframes pg{from{transform:scale(.4)}to{transform:scale(1.5);opacity:0}}
+.facts{list-style:none;margin:0 0 16px;padding:0}.facts li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}.facts a{color:var(--dim);font-size:14px}
+.rules{margin:0 0 16px}.rule{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:12px 0;min-height:48px;font-weight:700}
+.rule i{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.rule i::before{content:'';display:block;height:100%;width:var(--w);background:var(--sign);border-radius:9px}
+.rtxt{font-size:16px;padding:0 0 14px}.rtxt em{display:block;font-style:normal;font-weight:700;margin-top:6px}
 </style>
 <div class="scene" id="sc"></div>
 <div class="pad">
 <button class="big" id="start">Kjør</button>
-<p class="note" id="snote">8 oppgaver, rundt to minutter</p>
+<p class="note" id="snote">8 oppgaver, to til tre minutter</p>
 <div class="leg"><div class="bar"><i id="legb"></i></div><div class="ends"><span id="lega"></span><span id="legc"></span></div></div>
 <div class="today"><svg width="38" height="46" viewBox="0 0 38 46" aria-hidden="true"><rect x="7" y="12" width="24" height="32" rx="5" fill="#d93a2b"/><rect x="7" y="20" width="24" height="7" fill="#fff" opacity=".85"/><path d="M10 12V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5Z" fill="#8a93a8"/><rect x="24" y="12" width="7" height="32" rx="3" fill="#a52619"/></svg><div><b id="tht"></b><span id="ths"></span></div></div>
 <div class="week" id="week"></div>
 <p class="note" id="rest"></p>
-<h2>Uttrykk langs veien</h2>
-<p style="color:var(--dim);font-size:15px" id="colt"></p>
-<ul class="stops" id="stops"></ul>
+<details id="dmap" open><summary>Kartet<span id="mapt"></span></summary><div id="map"></div></details>
+<details><summary>Uttrykk langs veien<span id="colt"></span></summary><ul class="stops" id="stops"></ul></details>
+<details id="dfacts"><summary>Dette vet du om landet<span id="factt"></span></summary><ul class="facts" id="facts"></ul></details>
+<details id="drules"><summary>Regelboka<span id="rult"></span></summary><div class="rules" id="rules"></div></details>
 </div>
 </section>
 
@@ -96,6 +108,9 @@ h2{font-size:21px;font-weight:900;margin:30px 0 4px}
 #check{margin-top:auto}#check:disabled{background:var(--soft);color:var(--dim);border-color:var(--line)}
 #fb{border-radius:16px;padding:14px 16px;margin-top:14px}#fb.good{background:var(--ok);color:var(--okt)}#fb.bad{background:var(--no);color:var(--not)}
 #fb b{font-size:19px;font-weight:900}#fb p{font-weight:700;font-size:19px;margin:3px 0}#fb span{display:block;font-size:15px}
+#fb .rtxt{padding:8px 0 2px}#fb .rtxt em{font-size:16px}#fb .rtxt p{font-size:16px;font-weight:500}
+.why{display:block;border:0;background:none;padding:10px 0 4px;min-height:44px;text-align:start;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.think{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 18px}.think i{display:block;height:100%;background:var(--sun);animation:th 3.5s linear forwards}@keyframes th{from{width:100%}to{width:0}}
 #fb .big{margin-top:12px;font-size:19px;padding:13px 16px 9px}
 .alt{border:0;background:none;text-decoration:underline;padding:12px 0 0;font-size:15px;font-weight:700;min-height:44px}
 .hill{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin-bottom:14px}
@@ -134,11 +149,14 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>iso(new Date()),num=s=>Math.round(Date.parse(s+'T12:00:00Z')/DAY),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pickR=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let D=null,db=null,canPush=false,busy=false,dirty=false;
-let st={ts:0,km:0,tours:0,days:{},last:'',streak:0,best:0,rest:2,items:{},mute:false,pp:0};
+let st={ts:0,km:0,tours:0,days:{},last:'',streak:0,best:0,rest:2,items:{},mute:false,pp:0,r:{},f:{},fs:[],acc:.8};
 try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 
+/* eldre lagring: [boks, dag] blir til [stabilitet, vanskelighet, sist, neste, ganger, glipp] */
+function lift(o){const n={...st,...o};for(const k in n.items){const v=n.items[k];if(v.length===2){const S=v[0]?[1,2,4,8,16,32][v[0]-1]:.4;n.items[k]=[S,5.3,v[1]-Math.max(1,Math.round(S)),v[1],Math.max(1,v[0]),v[0]?0:1]}}return n}
+st=lift(st);
 /* fremgang som følger med i en lenke fra Claude-utgaven */
-try{const h=location.hash;if(h.startsWith('#p=')){const o=JSON.parse(atob(h.slice(3).replace(/-/g,'+').replace(/_/g,'/')));if(o&&o.items&&(o.km||0)>st.km){st={...st,...o};localStorage.setItem(KEY,JSON.stringify(st))}history.replaceState(null,'',location.pathname)}}catch(e){}
+try{const h=location.hash;if(h.startsWith('#p=')){const o=JSON.parse(atob(h.slice(3).replace(/-/g,'+').replace(/_/g,'/')));if(o&&o.items&&(o.km||0)>st.km){st=lift(o);localStorage.setItem(KEY,JSON.stringify(st))}history.replaceState(null,'',location.pathname)}}catch(e){}
 
 /* lagring */
 async function push(){if(!db||!canPush)return;if(busy){dirty=true;return}busy=true;try{await db.doc('state/me').set(JSON.parse(JSON.stringify(st)))}catch(e){}busy=false;if(dirty){dirty=false;push()}}
@@ -174,7 +192,7 @@ function gear(km){const g=k=>km>=k;return (g(125)?'<rect x="20" y="0" width="44"
 function scene(el,km,drive){const g=region(km),nx=next(km);const r=rnd(7);let tr='';for(let i=0;i<11;i++)tr+=spruce(12+i*37+r()*12,214+r()*6,.62+r()*.5,g.tree);
 const poles=[20,100,180,260,340].map(x=>`<path d="M${x} 252V222" stroke="#d93a2b" stroke-width="3"/><path d="M${x} 232V227" stroke="#fff" stroke-width="3"/>`).join('');
 el.style.setProperty('--si',g.ink);el.className='scene'+(drive?' drive':'');
-const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rød bobil på E6${nx?', neste stopp '+esc(nx.name):''}"><defs><linearGradient id="sk${el.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${g.sky[0]}"/><stop offset=".75" stop-color="${g.sky[1]}"/></linearGradient><linearGradient id="au${el.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7dffc0" stop-opacity="0"/><stop offset=".7" stop-color="#63f0ad" stop-opacity=".75"/><stop offset="1" stop-color="#8f7bff" stop-opacity="0"/></linearGradient></defs>
+const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rød bobil på ${km>=1970?'E69':'E6'}${nx?', neste stopp '+esc(nx.name):''}"><defs><linearGradient id="sk${el.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${g.sky[0]}"/><stop offset=".75" stop-color="${g.sky[1]}"/></linearGradient><linearGradient id="au${el.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7dffc0" stop-opacity="0"/><stop offset=".7" stop-color="#63f0ad" stop-opacity=".75"/><stop offset="1" stop-color="#8f7bff" stop-opacity="0"/></linearGradient></defs>
 <rect width="400" height="300" fill="url(#sk${el.id})"/>${g.aur?[...Array(34)].map(()=>`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*120).toFixed(0)}" r="${(.5+r()).toFixed(1)}" fill="#fff" opacity=".8"/>`).join('')+`<path d="M-10 60C60 20 90 95 170 58S300 20 410 70V130C330 90 270 120 180 118S70 140-10 112Z" fill="url(#au${el.id})"/><path d="M-10 30C80 70 150 0 240 34S360 60 410 22V74C340 104 270 70 220 78S80 110-10 84Z" fill="url(#au${el.id})" opacity=".6"/>`:''}
 <circle cx="${g.sun[1]}" cy="${g.sun[2]}" r="${g.aur?13:25}" fill="${g.sun[0]}"/>
 <g class="lay l1">${twice(g.pk?peaks(196,100,4,g.k+5,g.far,g.far2):`<path d="${hills(172,52,4,g.k+11)}" fill="${g.far}"/>`)}</g>
@@ -184,9 +202,29 @@ ${g.sea?`<rect y="188" width="400" height="60" fill="${g.sea}"/><path d="M230 19
 <g class="lay l4">${twice(poles)}</g>
 <path d="M0 250H400V300H0Z" fill="${g.road}"/><path d="M0 250H400" stroke="${g.snow}" stroke-width="5"/>
 <g class="lay l4">${twice([10,90,170,250,330].map(x=>`<path d="M${x} 279h38" stroke="#ffd96b" stroke-width="3.5" opacity=".9"/>`).join(''))}</g>
-${nx&&!drive?`<g><path d="M262 250V200M368 250V200" stroke="#8a93a8" stroke-width="5"/><rect x="242" y="140" width="146" height="66" rx="8" fill="#00703c"/><rect x="245.5" y="143.5" width="139" height="59" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="252" y="150" width="29" height="18" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><text x="266.5" y="164" fill="#fff" font-weight="900" font-size="13" text-anchor="middle">E6</text><text x="377" y="164" fill="#fff" font-weight="700" font-size="14" text-anchor="end">${nx.km-km} km</text><text x="252" y="194" fill="#fff" font-weight="900" font-size="19">${esc(nx.name)}</text></g>`:''}
+${nx&&!drive?`<g><path d="M262 250V200M368 250V200" stroke="#8a93a8" stroke-width="5"/><rect x="242" y="140" width="146" height="66" rx="8" fill="#00703c"/><rect x="245.5" y="143.5" width="139" height="59" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="252" y="150" width="${km>=1970?36:29}" height="18" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><text x="${km>=1970?270:266.5}" y="164" fill="#fff" font-weight="900" font-size="13" text-anchor="middle">${km>=1970?'E69':'E6'}</text><text x="377" y="164" fill="#fff" font-weight="700" font-size="14" text-anchor="end">${nx.km-km} km</text><text x="252" y="194" fill="#fff" font-weight="900" font-size="19">${esc(nx.name)}</text></g>`:''}
 <g transform="translate(46 221) scale(1.250)"><g class="van">${beam(km)}<use href="#vanb"/>${gear(km)}</g><g transform="translate(27 51)"><use href="#whl" class="wh"/></g><g transform="translate(83 51)"><use href="#whl" class="wh"/></g></g></svg>`;
 const o=el.querySelector('svg');if(o)o.outerHTML=svg;else el.insertAdjacentHTML('afterbegin',svg)}
+
+/* kart */
+function where(km){let a={xy:D.oslo,km:0};for(const s of D.stops){if(km<s.km){const f=(km-a.km)/(s.km-a.km);return [a.xy[0]+(s.xy[0]-a.xy[0])*f,a.xy[1]+(s.xy[1]-a.xy[1])*f]}a=s}return a.xy}
+function map(km,zoom){const P=[{name:'Oslo',km:0,xy:D.oslo},...D.stops],w=where(km),z=zoom?.42:1,nx=next(km),pv=prev(km),lab={},ys=[],west=w[0]<250;for(const n of zoom?[pv.name,nx&&nx.name,(P[P.findIndex(p=>p.name===pv.name)-1]||{}).name]:['Oslo',pv.name,nx&&nx.name,'Trondheim','Nordkapp']){const p=n&&P.find(p=>p.name===n);if(p&&!ys.some(y=>Math.abs(y-p.xy[1])<13*z)){ys.push(p.xy[1]);lab[n]=1}}
+const box=zoom?[Math.max(0,Math.min(400-168,w[0]-84)),Math.max(0,Math.min(D.map.h-96,w[1]-48)),168,96]:[0,0,400,D.map.h],L=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const T=(n,x,y,c)=>{const left=zoom?!west:x>250;return `<text x="${x+(left?-8:8)*z}" y="${y+4*z}" text-anchor="${left?'end':'start'}" style="font-size:${(c?11:13)*z}px;${c?'font-weight:500;':''}paint-order:stroke;stroke:var(--sea);stroke-width:${3*z}px;stroke-linejoin:round">${esc(n)}</text>`};
+return `<svg class="map" viewBox="${box.map(v=>v.toFixed(1)).join(' ')}" role="img" aria-label="Kart over Norge. Du er ved ${esc(pv.name)}."><path d="${D.map.nb}" fill="var(--nb)"/><path d="${D.map.no}" fill="var(--land)" stroke="light-dark(#9db3c0,#5f7db0)" stroke-width="${.7*z}" stroke-linejoin="round"/><path d="${L(P.map(p=>p.xy))}" fill="none" stroke="light-dark(#8d97a8,#93a4c8)" stroke-width="${2*z}" stroke-dasharray="${2*z} ${4*z}" stroke-linecap="round"/><path d="${L([...P.filter(p=>p.km<=km).map(p=>p.xy),w])}" fill="none" stroke="#d93a2b" stroke-width="${4*z}" stroke-linejoin="round" stroke-linecap="round"/>${P.map(p=>`<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="${(p.km<=km?3.6:2.6)*z}" fill="${p.km<=km?'#d93a2b':'var(--land)'}" stroke="${p.km<=km?'#fff':'light-dark(#8d97a8,#93a4c8)'}" stroke-width="${1.2*z}"/>`).join('')}${zoom?'':Object.entries(D.towns).map(([n,q])=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="var(--dim)"/>`+T(n,...q,1)).join('')}${P.filter(p=>lab[p.name]).map(p=>T(p.name,...p.xy)).join('')}<g transform="translate(${w[0]+(west?-38:9)*z} ${w[1]-11*z}) scale(${.27*z})"><use href="#vanb"/><circle cx="27" cy="51" r="10" fill="#1d2436"/><circle cx="83" cy="51" r="10" fill="#1d2436"/></g></svg>`}
+/* fakta og regler */
+const src=f=>`<a href="${esc(f.s)}" target="_blank" rel="noopener">Kilde: ${esc(f.s.replace(/^https:\/\/(www\.)?/,'').split('/')[0])}</a>`;
+const fresh=(a,skip)=>D.facts.find(f=>f.km<=a&&!st.fs.includes(f.id)&&!skip.includes(f.km));
+function learn(f){if(!st.fs.includes(f.id)){st.fs.push(f.id);if(f.q)st.f[f.id]=[1,5,num(today()),num(today())+1,1,0]}}
+const brown=f=>`<div class="brown">${esc(f.t)}<br>${src(f)}</div>`;
+const PL=()=>[{name:'Oslo',xy:D.oslo},...Object.entries(D.towns).map(([name,xy])=>({name,xy})),...D.stops.filter(s=>s.km<=st.km)];
+const far=(a,b)=>Math.hypot(a.xy[0]-b.xy[0],a.xy[1]-b.xy[1]);
+/* hvor på kartet: steder du har passert og noen byer utenfor ruta */
+function geo(t){const P=PL(),c=p=>st.f['g:'+p.name],p=P.filter(p=>c(p)&&c(p)[3]<=t).sort((a,b)=>c(a)[3]-c(b)[3])[0]||[...P].reverse().find(p=>!c(p));if(!p)return null;
+const o=shuf([...P,...D.stops.filter(s=>s.km>st.km).slice(0,4)].filter(q=>q.name!==p.name&&far(p,q)>26)).slice(0,2);return o.length<2?null:{id:'g:'+p.name,q:'Hvilket sted er dette?',t:`Dette er ${p.name}.`,a:[p.name,...o.map(q=>q.name)],xy:p.xy}}
+const blank=xy=>{const y=Math.max(0,Math.min(D.map.h-230,xy[1]-115));return `<svg class="map" viewBox="0 ${y.toFixed(0)} 400 230" role="img" aria-label="Kart med et rødt punkt"><path d="${D.map.nb}" fill="var(--nb)"/><path d="${D.map.no}" fill="var(--land)" stroke="light-dark(#9db3c0,#5f7db0)" stroke-width=".7"/><circle class="ping" cx="${xy[0]}" cy="${xy[1]}" r="13" fill="#d93a2b" opacity=".28"/><circle cx="${xy[0]}" cy="${xy[1]}" r="6" fill="#d93a2b" stroke="#fff" stroke-width="2"/></svg>`};
+const weak=k=>{const v=st.r[k];return v?(v[0]+.5)/(v[1]+2):.25};
+const rtxt=k=>`<div class="rtxt" lang="nl"><p>${esc(D.rules[k].d)}</p>${D.rules[k].e.map(e=>`<em lang="nb">${esc(e)}</em>`).join('')}</div>`;
 
 /* dager */
 function streakNow(){if(!st.last)return 0;const miss=num(today())-num(st.last)-1;return miss<=0||miss<=st.rest?st.streak:0}
@@ -204,24 +242,40 @@ $('tht').textContent=n>=2?'Termosen er tom for i dag':'Dagens termos';$('ths').t
 const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
 $('week').innerHTML=['ma','ti','on','to','fr','lø','sø'].map((d,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=iso(x);return `<div class="${st.days[k]?'on ':''}${k===today()?'now':''}"><i>${st.days[k]?'✓':''}</i>${d}</div>`}).join('');
 $('rest').textContent=`Du har ${st.rest} ${st.rest===1?'hviledag':'hviledager'} i bakhånd. ${st.rest?'De brukes av seg selv når du hopper over en dag.':'Du får en ny etter fem dager på rad.'}`;
-const got=D.stops.filter(s=>s.km<=st.km);$('colt').textContent=got.length?`${got.length} av ${D.stops.length} funnet`:'Du finner et nytt uttrykk ved hvert stopp.';
+const got=D.stops.filter(s=>s.km<=st.km);$('colt').textContent=`${got.length} av ${D.stops.length}`;
+$('mapt').textContent=b?`${b.km-st.km} km til ${b.name}`:'Nordkapp';$('map').innerHTML=map(st.km);
+$('factt').textContent=st.fs.length+' av '+D.facts.length;$('facts').innerHTML=st.fs.length?[...st.fs].reverse().map(i=>D.facts.find(f=>f.id===i)).filter(Boolean).map(f=>`<li>${esc(f.t)} ${src(f)}</li>`).join(''):'<li>Du får vite noe nytt etter hver tur.</li>';
+const rk=Object.keys(st.r).filter(k=>D.rules[k]).sort((x,y)=>weak(y)-weak(x));$('rult').textContent=rk.length+' av '+Object.keys(D.rules).length;$('rules').innerHTML=rk.length?rk.map(k=>`<button class="rule" data-k="${k}" aria-expanded="false"><span lang="nl">${esc(D.rules[k].t)}</span><i style="--w:${Math.round((1-weak(k))*100)}%"></i></button>`).join(''):'<p class="rtxt">Reglene dukker opp her etter hvert som du møter dem.</p>';
+for(const x of $('rules').querySelectorAll('button'))x.onclick=()=>{const n=x.nextElementSibling;if(n&&n.className==='rtxt'){n.remove();x.setAttribute('aria-expanded','false')}else{x.insertAdjacentHTML('afterend',rtxt(x.dataset.k));x.setAttribute('aria-expanded','true')}};
 $('stops').innerHTML=D.stops.filter((s,i)=>s.km<=st.km||i<got.length+4).map(s=>s.km<=st.km?`<li><button data-u="${s.id}"><b>${esc(s.no)}</b><small>${esc(s.name)}</small><p>${esc(s.nl)}</p></button></li>`:`<li><div><span>${esc(s.name)}</span><small>om ${s.km-st.km} km</small></div></li>`).join('');
 for(const x of $('stops').querySelectorAll('button'))x.onclick=()=>say('u'+String(x.dataset.u).padStart(2,'0'),true)}
 
 /* turen */
-const WAIT=[1,2,4,8,16,32],pad=n=>String(n).padStart(3,'0');
+const pad=n=>String(n).padStart(3,'0');
 const words=s=>s.replace(/[.,!?]/g,'').split(' ');
 let L=null;
+/* hukommelsesmodell: FSRS-6 med standardverdiene fra ts-fsrs 5.4.2 (MIT) */
+const W=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542],DEC=-W[20],FAC=Math.pow(.9,1/DEC)-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const recall=(dt,S)=>Math.pow(1+FAC*Math.max(0,dt)/S,DEC),D0=g=>W[4]-Math.exp(W[5]*(g-1))+1;
+function mem(c,g,t){let S,F;if(!c){S=W[g-1];F=clamp(D0(g),1,10)}else{S=c[0];const d=c[1],dt=t-c[2];if(dt<=0){let k=Math.pow(S,-W[19])*Math.exp(W[17]*(g-3+W[18]));if(g>=2)k=Math.max(1,k);S*=k}else{const R=recall(dt,S);S=g===1?Math.min(W[11]*Math.pow(d,-W[12])*(Math.pow(S+1,W[13])-1)*Math.exp(W[14]*(1-R)),S/Math.exp(W[17]*W[18])):S*(1+Math.exp(W[8])*(11-d)*Math.pow(S,-W[9])*(Math.exp(W[10]*(1-R))-1)*(g===2?W[15]:1)*(g===4?W[16]:1))}
+F=clamp(W[7]*D0(4)+(1-W[7])*(d-W[6]*(g-3)*(10-d)/9),1,10)}S=clamp(S,.1,365);return [+S.toFixed(3),+F.toFixed(3),t,t+Math.max(1,Math.round(S)),(c?c[4]:0)+1,(c?c[5]:0)+(g===1?1:0)]}
+const left=x=>{const c=st.items[x.id];return recall(num(today())-c[2],c[0])},order=x=>x.id<=321?x.id:(x.id-321)*321/(D.items.length-321);
 function plan(){const t=num(today()),its=D.items,seen=x=>st.items[x.id];
-const due=its.filter(x=>seen(x)&&seen(x)[1]<=t).sort((a,b)=>seen(a)[1]-seen(b)[1]).slice(0,4);let nw=its.filter(x=>!seen(x)).slice(0,7-due.length),a=[...due,...nw];
-if(a.length<7)a=a.concat(its.filter(x=>!a.includes(x)&&seen(x)).sort((x,y)=>seen(x)[1]-seen(y)[1]).slice(0,7-a.length));
-a=shuf(a);const q=a.map((x,i)=>({x,k:kind(x,i),first:true}));q.splice(4,0,{k:'pairs',first:true});return q}
-function kind(x,i){const k=kind0(x,i);return k==='listen'&&x.h===0?'tiles':k}
-function kind0(x,i){const b=(st.items[x.id]||[0])[0],n=words(x.no).length;if(b===0)return x.gap?(i%3===2?'judge':'pick'):n>3?'listen':'tiles';if(b===1)return x.gap?(i%2?'judge':'tiles'):'tiles';return i%3===1?'listen':'tiles'}
-function start(){actx();L={q:plan(),i:0,tot:8,done:0,combo:0,top:0,km:0,bonus:0,wrong:0};for(const e of L.q)if(e.x)load('s'+pad(e.x.id));show('lesson');ask()}
+const fq=D.facts.filter(f=>f.q&&st.f[f.id]&&st.f[f.id][3]<=t).sort((a,b)=>st.f[a.id][3]-st.f[b.id][3])[0]||(st.tours%2?geo(t):null),n=fq?6:7;
+const old=its.filter(seen).sort((a,b)=>left(a)-left(b)),all=old.filter(x=>seen(x)[3]<=t),due=all.slice(0,all.length>20?n:5);
+const max=st.acc<.7?2:st.acc>.9?5:4,want=Math.min(n-due.length,due.length?max:Math.max(max,5)),pool=its.filter(x=>!seen(x)).sort((a,b)=>order(a)-order(b)).slice(0,60),nw=[];
+/* inntil to nye setninger trener reglene du bommer mest på */
+for(const x of pool.filter(x=>x.r&&weak(x.r)>.34).sort((a,b)=>weak(b.r)-weak(a.r)))if(nw.length<Math.min(2,want)&&!nw.some(y=>y.r===x.r))nw.push(x);
+for(const x of pool)if(nw.length<want&&!nw.includes(x)&&(!x.r||nw.filter(y=>y.r===x.r).length<1))nw.push(x);
+let a=[...due,...nw];for(const x of [...old.filter(x=>seen(x)[2]===t&&seen(x)[5]),...old,...pool])if(a.length<n&&!a.includes(x))a.push(x);
+/* naboer skal helst ha ulike regler */
+a=shuf(a);for(let i=1;i<a.length;i++)if(a[i].r&&a[i].r===a[i-1].r){const j=a.findIndex((y,k)=>k!==i&&k!==i-1&&y.r!==a[i].r&&(a[k-1]||{}).r!==a[i].r&&(a[k+1]||{}).r!==a[i].r);if(j>=0)[a[i],a[j]]=[a[j],a[i]]}
+const q=a.map((x,i)=>({x,k:kind(x,i),first:true}));q.splice(3,0,{k:'pairs',first:true});if(fq)q.splice(6,0,{k:'quiz',f:fq,first:true});return q}
+function kind(x,i){const c=st.items[x.id],n=words(x.no).length,z=Math.random();let k;if(!c)k=x.gap?(i%4===2?'judge':'pick'):n>3?'listen':'tiles';else if(c[0]<4)k=x.gap?(z<.5?'tiles':z<.75?'pick':'judge'):z<.4?'listen':'tiles';else k=z<.25?'listen':c[4]>1&&z<.7?'think':'tiles';return k==='listen'&&(x.h===0||n<3)?'tiles':k}
+function start(){actx();L={q:plan(),i:0,tot:8,done:0,combo:0,top:0,km:0,bonus:0,wrong:0,sib:0,miss:{}};for(const e of L.q)if(e.x)load('s'+pad(e.x.id));show('lesson');ask()}
 function track(){const p=Math.min(100,L.done/L.tot*100);$('track').querySelector('i').style.width=p+'%';$('track').querySelector('svg').style.left=`calc(${p}% + ${20-p*.4}px)`;$('combo').textContent=L.combo>1?L.combo+' ×':''}
 const head=(k,x,l)=>`<div class="kind">${k}</div>`+(l?'':`<div class="nl" lang="nl">${esc(x.nl)}</div>`);
-const withGap=(x,f)=>{const i=x.no.indexOf(x.gap);return esc(x.no.slice(0,i))+f+esc(x.no.slice(i+x.gap.length))};
+const withGap=(x,f)=>{const i=x.g;return esc(x.no.slice(0,i))+f+esc(x.no.slice(i+x.gap.length))};
 async function ask(){track();$('fb').hidden=true;const e=L.q[L.i],q=$('q'),x=e.x;L.lock=false;
 if(e.k==='listen'&&(st.mute||!await load('s'+pad(x.id))))e.k='tiles';
 if(e.k==='pick'){const o=shuf([x.gap,...shuf(x.alts).slice(0,2)]);q.innerHTML=head('Velg det som passer',x)+`<div class="ans">${withGap(x,'<u id="g">&nbsp;</u>')}</div><div class="opts">${o.map(s=>`<button class="t">${esc(s)}</button>`).join('')}</div>`;
@@ -229,10 +283,13 @@ for(const b of q.querySelectorAll('.t'))b.onclick=()=>{if(L.lock)return;const ok
 else if(e.k==='judge'){const right=Math.random()<.45,s=right?x.gap:pickR(x.alts);q.innerHTML=head('Er dette riktig norsk?',x)+`<div class="ans">${withGap(x,`<u class="f">${esc(s)}</u>`)}</div><div class="opts two"><button class="t" data-v="0">Nei</button><button class="t" data-v="1">Ja</button></div>`;
 for(const b of q.querySelectorAll('.t'))b.onclick=()=>{if(L.lock)return;const ok=(b.dataset.v==='1')===right;b.classList.add(ok?'good':'bad');judge(ok,ok&&!right)}}
 else if(e.k==='pairs')pairs(q);
-else tiles(q,e)}
-function tiles(q,e){const x=e.x,w=words(x.no),lis=e.k==='listen',low=w.map((s,i)=>i?s:/^(Oslo|TV)$/.test(s)?s:s[0].toLowerCase()+s.slice(1));
+else if(e.k==='quiz'){const f=e.f;q.innerHTML=`<div class="kind">${f.xy?'På kartet':'Husker du dette?'}</div><div class="nl">${esc(f.q)}</div>${f.xy?blank(f.xy):''}<div class="opts">${shuf(f.a).map(s=>`<button class="t">${esc(s)}</button>`).join('')}</div>`;for(const b of q.querySelectorAll('.t'))b.onclick=()=>{if(L.lock)return;const ok=b.textContent===f.a[0];b.classList.add(ok?'good':'bad');if(!ok)for(const c of q.querySelectorAll('.t'))if(c.textContent===f.a[0])c.classList.add('good');judge(ok)}}
+else tiles(q,e);
+L.t0=performance.now()}
+function tiles(q,e){const x=e.x,w=words(x.no),lis=e.k==='listen',thk=e.k==='think',low=w.map((s,i)=>i?s:/^(Oslo|TV)$/.test(s)?s:s[0].toLowerCase()+s.slice(1));
 let ex=[...new Set((x.alts||[]).flatMap(words).map(s=>s.toLowerCase()))].filter(s=>!low.map(v=>v.toLowerCase()).includes(s));if(ex.length<2)ex=ex.concat(shuf(['ikke','på','til','det','som','har','er','å','om','en']).filter(s=>!low.includes(s)&&!ex.includes(s)));ex=shuf(ex).slice(0,low.length>7?1:2);
-const all=shuf([...low,...ex]),out=[];q.innerHTML=(lis?`<div class="kind">Bygg det du hører</div><button class="say" id="again">Hør igjen</button>`:head('Bygg setningen',x))+`<div class="row slot" id="slot"></div><div style="flex:1;min-height:10px"></div><div class="row" id="bank">${all.map((s,i)=>`<button class="t" data-i="${i}">${esc(s)}</button>`).join('')}</div><button class="big" id="check" style="margin-top:18px" disabled>Sjekk</button>`;
+const all=shuf([...low,...ex]),out=[];q.innerHTML=(lis?`<div class="kind">Bygg det du hører</div><button class="say" id="again">Hør igjen</button>`:head(thk?'Tenk først, så kommer ordene':'Bygg setningen',x)+(thk?'<div class="think" id="th"><i></i></div>':''))+`<div class="row slot" id="slot"></div><div style="flex:1;min-height:10px"></div><div class="row" id="bank">${all.map((s,i)=>`<button class="t" data-i="${i}">${esc(s)}</button>`).join('')}</div><button class="big" id="check" style="margin-top:18px" disabled>Sjekk</button>`;
+if(thk){const bk=$('bank'),me=L,i=L.i;bk.style.visibility='hidden';const go1=()=>{if(L!==me||L.i!==i||bk.style.visibility==='')return;bk.style.visibility='';$('th').style.visibility='hidden';L.t0=performance.now()};setTimeout(go1,3500);q.onclick=ev=>{if(ev.target.closest('button'))return;go1()}}else q.onclick=null;
 if(lis){$('again').onclick=()=>say('s'+pad(x.id),true);say('s'+pad(x.id),true)}
 const draw=()=>{$('slot').innerHTML=out.map(i=>`<button class="t" data-i="${i}">${esc(all[i])}</button>`).join('');for(const b of $('bank').children)b.classList.toggle('gone',out.includes(+b.dataset.i));for(const b of $('slot').children)b.onclick=()=>{if(L.lock)return;out.splice(out.indexOf(+b.dataset.i),1);draw()};$('check').disabled=!out.length};
 for(const b of $('bank').children)b.onclick=()=>{if(L.lock)return;out.push(+b.dataset.i);if(!st.mute)tone([330+out.length*18],.04,'triangle',.05);draw()};
@@ -242,14 +299,22 @@ let sel=null,left=src.length,miss=0;const a=shuf(src.map((p,i)=>[p[0],i])),b=shu
 for(const t of q.querySelectorAll('.t'))t.onclick=()=>{if(L.lock||t.classList.contains('done'))return;if(!sel||sel.dataset.s===t.dataset.s){sel&&sel.classList.remove('sel');sel=t;t.classList.add('sel');return}
 const o=sel;sel=null;o.classList.remove('sel');if(o.dataset.p===t.dataset.p){for(const z of [o,t])z.classList.add('done');tone([660],.06);if(!--left)judge(miss<3)}else{miss++;for(const z of [o,t]){z.classList.add('bad');setTimeout(()=>z.classList.remove('bad'),420)}dong()}}}
 let tm=0;
-async function judge(ok,fixed,order){L.lock=true;const e=L.q[L.i],x=e.x,f=$('fb');
-const good=()=>{L.done++;L.combo++;L.top=Math.max(L.top,L.combo);if(L.combo%4===0)L.bonus+=2;L.km++;if(x&&e.first){const o=st.items[x.id]||[0,0],b=Math.min(5,o[0]+1);st.items[x.id]=[b,num(today())+WAIT[b-1]]}};
-const bad=()=>{L.combo=0;L.wrong++;if(x){if(e.first){const o=st.items[x.id]||[0,0];st.items[x.id]=[Math.max(0,o[0]-1),num(today())+1]}if((e.n||0)<2)L.q.push({x,k:x.gap?'pick':'tiles',n:(e.n||0)+1});else L.done++}else L.done++};
-if(ok){good();track();ding(Math.min(L.combo,8));f.className='good';f.innerHTML=`<b>${L.combo%4===0?'Flyt! +2 km':pickR(['Riktig','Bra','Stemmer','Fint'])}</b>${x?`<p>${esc(x.no)}</p>`:''}${fixed&&x.note?`<span lang="nl">${esc(x.note)}</span>`:''}`;f.hidden=false;save();
+function grade(e){const s=(performance.now()-L.t0)/1000;if(e.k==='judge')return 2;if(e.k==='pick')return s>12?2:3;const lim=3+2.2*words(e.x.no).length;return s>lim*1.6?2:s<lim*.6&&(e.k==='think'||words(e.x.no).length>4)?4:3}
+async function judge(ok,fixed,order){L.lock=true;const e=L.q[L.i],x=e.x,f=$('fb'),t=num(today()),g=x&&ok?grade(e):3,was=x&&st.items[x.id],wr=x&&x.r&&st.r[x.r]&&[...st.r[x.r]],combo=L.combo;
+const rule=bad=>{if(x&&x.r&&e.first){const v=st.r[x.r]||[0,0];st.r[x.r]=[+(v[0]*.9+bad).toFixed(3),+(v[1]*.9+1).toFixed(3)]}};
+const good=G=>{L.done++;L.combo++;L.top=Math.max(L.top,L.combo);if(L.combo%4===0)L.bonus+=2;L.km++;rule(0);if(e.first&&x){st.items[x.id]=mem(was,G,t);st.acc=st.acc*.92+.08}if(e.f){st.f[e.f.id]=mem(st.f[e.f.id],3,t);L.bonus+=1}};
+const bad=()=>{L.combo=0;L.wrong++;rule(1);if(e.f){st.f[e.f.id]=mem(st.f[e.f.id],1,t);L.done++;return}if(!x){L.done++;return}
+if(e.first){st.items[x.id]=mem(was,1,t);st.acc=st.acc*.92;if(x.r){L.miss[x.r]=(L.miss[x.r]||0)+1;
+/* samme regel i en annen setning senere i turen, i stedet for en helt ny */
+const j=L.q.findIndex((q,i)=>i>L.i+1&&q.x&&q.first&&!st.items[q.x.id]&&q.x.r!==x.r),sib=D.items.filter(y=>y.r===x.r&&y.id!==x.id&&!L.q.some(q=>q.x===y)).sort((a,b)=>(st.items[a.id]?1:0)-(st.items[b.id]?1:0)||order1(a)-order1(b))[0];if(j>0&&sib&&L.sib<2){L.sib++;L.q[j]={x:sib,k:'pick',first:true};load('s'+pad(sib.id))}}}
+if((e.n||0)<2)L.q.push({x,k:e.k==='pick'||e.k==='judge'||!x.gap?'tiles':'pick',n:(e.n||0)+1});else L.done++};
+if(ok){good(g);track();ding(Math.min(L.combo,8));f.className='good';f.innerHTML=`<b>${L.combo%4===0?'Flyt! +2 km':pickR(['Riktig','Bra','Stemmer','Fint'])}</b>${x?`<p>${esc(x.no)}</p>`:e.f&&e.f.xy?`<p>${esc(e.f.t)}</p>`:''}${fixed&&x.note?`<span lang="nl">${esc(x.note)}</span>`:''}`;f.hidden=false;save();
 let d=1;if(x&&e.k!=='listen')d=Math.max(1,await say('s'+pad(x.id))+.35);else d=.9;const me=L,i=L.i;clearTimeout(tm);tm=setTimeout(()=>{if(L===me&&L.i===i)go()},Math.min(4200,d*1000));f.onclick=()=>{clearTimeout(tm);if(L===me&&L.i===i)go()}}
-else{const keep=JSON.stringify([L,st.items[x&&x.id]]);bad();track();dong();f.onclick=null;f.className='bad';f.innerHTML=`<b>Ikke helt</b>${x?`<p>${esc(x.no)}</p>${x.note?`<span lang="nl">${esc(x.note)}</span>`:''}`:''}${order?'<button class="alt" id="mine">Min rekkefølge er også riktig</button>':''}<button class="big" id="on">Videre</button>`;f.hidden=false;save();if(x)say('s'+pad(x.id));$('on').onclick=go;$('on').focus({preventScroll:true});
-if(order)$('mine').onclick=()=>{L.q.pop();L.wrong--;L.combo=JSON.parse(keep)[0].combo;const o=JSON.parse(keep)[1];if(o)st.items[x.id]=o;else delete st.items[x.id];good();save();go()}}
+else{const n=L.q.length;bad();track();dong();f.onclick=null;f.className='bad';f.innerHTML=`<b>Ikke helt</b>${x?`<p>${esc(x.no)}</p>${x.note?`<span lang="nl">${esc(x.note)}</span>`:''}${x.r?`<button class="why" id="why" aria-expanded="false" lang="nl">Hvorfor? ${esc(D.rules[x.r].t)}</button>`:''}`:e.f?`<span>${esc(e.f.t)}</span>`:''}${order?'<button class="alt" id="mine">Min rekkefølge er også riktig</button>':''}<button class="big" id="on">Videre</button>`;f.hidden=false;save();if(x)say('s'+pad(x.id));$('on').onclick=go;$('on').focus({preventScroll:true});
+if($('why'))$('why').onclick=()=>{$('why').outerHTML=rtxt(x.r);f.scrollIntoView({block:'end',behavior:'smooth'})};
+if(order)$('mine').onclick=()=>{if(L.q.length>n)L.q.pop();L.wrong--;L.combo=combo;if(x.r){if(wr)st.r[x.r]=wr;else delete st.r[x.r];if(e.first)L.miss[x.r]--}if(e.first){st.acc=st.acc/.92;if(was)st.items[x.id]=was;else delete st.items[x.id]}good(3);save();go()}}
 f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const order1=x=>order(x);
 function go(){clearTimeout(tm);L.i++;if(L.i<L.q.length)return ask();if(st.tours%2===1)return hill();finish()}
 
 /* nedoverbakke */
@@ -261,9 +326,10 @@ const nxt=()=>{if(over)return;const x=pool[i++%pool.length],o=shuf([x.gap,pickR(
 /* mål */
 const TREAT=[['Svart kaffe',10],['Solbærtoddy',15],['Vaffel med brunost',20],['Kanelbolle',30],['Skolebolle',50]],ODDS=[.28,.27,.22,.15,.08];
 function finish(){const first=st.tours===0,ro=[];ro.push([`${L.km} riktige`,L.km]);if(L.bonus)ro.push(['Flyt',L.bonus]);ro.push(['Fullført tur',5]);if(!L.wrong)ro.push(['Feilfri',3]);if(L.hill)ro.push(['Nedoverbakke',L.hill]);if(first)ro.push(['Første tur',10]);
-const sum=ro.reduce((a,r)=>a+r[1],0),from=st.km;st.km+=sum;st.tours++;markDay();save(true);L=null;show('end');
-const steps=[()=>{drive(from,st.km);card(`<h2 style="margin-top:0;font-size:27px">Du kjørte ${sum} km</h2><ul class="sum">${ro.map(r=>`<li><span>${r[0]}</span><b>+${r[1]}</b></li>`).join('')}</ul>`)}];
-for(const s of stopsIn(from,st.km))steps.push(()=>stop(s));
+const sum=ro.reduce((a,r)=>a+r[1],0),from=st.km;st.km+=sum;st.tours++;markDay();
+const ns=stopsIn(from,st.km),fx=fresh(st.km,ns.map(s=>s.km)),mr=Object.entries(L.miss).filter(v=>v[1]>1).sort((a,b)=>b[1]-a[1])[0];if(fx)learn(fx);save(true);L=null;show('end');
+const steps=[()=>{drive(from,st.km);card(`<h2 style="margin-top:0;font-size:27px">Du kjørte ${sum} km</h2><ul class="sum">${ro.map(r=>`<li><span>${r[0]}</span><b>+${r[1]}</b></li>`).join('')}</ul>${mr?`<button class="why" id="why2" lang="nl">Se regelen: ${esc(D.rules[mr[0]].t)}</button>`:''}${fx?brown(fx):''}`);if(mr)$('why2').onclick=()=>{$('why2').outerHTML=rtxt(mr[0])}}];
+for(const s of ns)steps.push(()=>stop(s),()=>place(s));
 if(st.days[today()]===2)steps.push(()=>flask(steps));
 run(steps)}
 const stopsIn=(a,b)=>D.stops.filter(s=>s.km>a&&s.km<=b);
@@ -275,12 +341,16 @@ const f=t=>{const p=Math.min(1,(t-t0)/T),v=Math.round(a+(b-a)*(1-(1-p)**2));k.in
 function stop(s){fan();const g=GEAR.find(x=>x[0]===s.km),u=String(s.id).padStart(2,'0');scene($('sc2'),st.km,false);hud($('sc2'),st.km);
 card(`<div class="plate">${esc(s.name)}</div><div class="phr">${esc(s.no)}</div><p class="lit" lang="nl">Letterlijk: ${esc(s.lit)}</p><p class="mean" lang="nl">Betekenis: ${esc(s.nl)}</p><button class="ex" id="exb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9ZM17 9a4 4 0 0 1 0 6M19.5 6.500a8 8 0 0 1 0 11"/></svg><span>${esc(s.ex)}</span></button>${g?`<p class="gear">Nytt på bilen: ${g[1]}</p>`:''}`);
 $('exb').onclick=()=>say('e'+u,true);setTimeout(()=>say('u'+u),650)}
+function place(s){const f=D.facts.find(f=>f.km===s.km);if(!f)return nextStep();learn(f);save(true);scene($('sc2'),st.km,false);hud($('sc2'),st.km);card(`<h2 style="margin-top:0;font-size:27px">Her er du nå</h2><div style="height:12px"></div>${map(s.km,true)}${brown(f)}`)}
 function flask(){$('card').innerHTML=`<h2 style="margin-top:0;font-size:27px;text-align:center">Dagens termos</h2><button class="flask" id="fl" aria-label="Åpne termosen"><svg width="112" height="138" viewBox="0 0 38 46" aria-hidden="true"><rect x="7" y="12" width="24" height="32" rx="5" fill="#d93a2b"/><rect x="7" y="20" width="24" height="7" fill="#fff" opacity=".85"/><path d="M10 12V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5Z" fill="#8a93a8"/><rect x="24" y="12" width="7" height="32" rx="3" fill="#a52619"/></svg></button><p class="note">Trykk for å åpne</p>`;
-$('fl').onclick=()=>{let r=Math.random(),i=0;while(r>ODDS[i]&&i<4)r-=ODDS[i++];const [n,k]=TREAT[i],a=st.km;st.km+=k;save(true);S=stopsIn(a,st.km).map(s=>()=>stop(s));drive(a,st.km);card(`<h2 style="margin-top:0;font-size:27px;text-align:center">${n}</h2><p class="win">+${k} km</p><p class="note">${i===4?'Det beste som finnes i termosen.':'I morgen er det noe nytt i den.'}</p>`)}}
+$('fl').onclick=()=>{let r=Math.random(),i=0;while(r>ODDS[i]&&i<4)r-=ODDS[i++];const [n,k]=TREAT[i],a=st.km;st.km+=k;save(true);S=stopsIn(a,st.km).flatMap(s=>[()=>stop(s),()=>place(s)]);drive(a,st.km);card(`<h2 style="margin-top:0;font-size:27px;text-align:center">${n}</h2><p class="win">+${k} km</p><p class="note">${i===4?'Det beste som finnes i termosen.':'I morgen er det noe nytt i den.'}</p>`)}}
 
 $('start').onclick=start;$('quit').onclick=()=>{clearTimeout(tm);try{cur&&cur.stop()}catch(e){}L=null;save(true);home()};
-(async()=>{const J=u=>fetch(u).then(r=>r.json());[D,AX]=await Promise.all([J('data.json'),J('audio.json').catch(()=>null)]);home();
-try{db=await window.claude?.use?.('db')||null;if(db){const g=await db.doc('state/me').get();if(g.exists&&(g.data().ts||0)>st.ts){st={...st,...JSON.parse(JSON.stringify(g.data()))};if(!L&&!$('home').hidden)home()}canPush=g.exists||!g.metadata?.fromCache;if(st.ts&&canPush&&(!g.exists||g.data().ts<st.ts))push()}}catch(e){}})().catch(()=>{$('snote').textContent='Innholdet lastet ikke. Åpne siden på nytt.'});
+(async()=>{const J=u=>fetch(u).then(r=>r.json());[D,AX]=await Promise.all([J('data.json'),J('audio.json').catch(()=>null)]);home();if('serviceWorker' in navigator&&(/github\.io$/.test(location.hostname)||window.SWT))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+/* alle lydfiler hentes én gang, så turen også går uten dekning */
+if(!AX||navigator.connection?.saveData)return;const c=await caches.open('nordover-2'),want=new Set(AX.p.map(p=>new URL(p,location).href));for(const k of await c.keys())if(/\/a\/[^/]+\.mp3$/.test(k.url)&&!want.has(k.url))await c.delete(k);for(const u of want)if(!await c.match(u))await c.add(u)}).catch(()=>{});
+
+try{db=await window.claude?.use?.('db')||null;if(db){const g=await db.doc('state/me').get();if(g.exists&&(g.data().ts||0)>st.ts){st=lift(JSON.parse(JSON.stringify(g.data())));if(!L&&!$('home').hidden)home()}canPush=g.exists||!g.metadata?.fromCache;if(st.ts&&canPush&&(!g.exists||g.data().ts<st.ts))push()}}catch(e){}})().catch(()=>{$('snote').textContent='Innholdet lastet ikke. Åpne siden på nytt.'});
 }
 </script>
 </body>
